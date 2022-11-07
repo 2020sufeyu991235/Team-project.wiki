@@ -1,7 +1,9 @@
 [TOC]
 
 ## 1.每日例会
-[微信群的名字改一下实名]
+![image](https://user-images.githubusercontent.com/113271320/200342794-3a34dae4-b8da-4a04-817c-c3773811bfed.png)
+
+<br>
 
 ## 2.成员工作情况（需填写）
 |成员|昨日完成工作|今天要完成的工作|工作遇到的困难|每日总结|
@@ -17,6 +19,7 @@
 <br>
 
 ## 3.燃尽图
+![image](https://user-images.githubusercontent.com/113271320/200342648-fe4e60a4-f0fe-4c9c-ad8b-67e09837abf0.png)
 
 <br>
 
@@ -25,7 +28,65 @@
 <br>
 
 ## 5.最新模块代码
+>拦截器代码
+```java
+@Configuration
+public class RequestInterceptor implements HandlerInterceptor {
+    @Autowired
+    TokenService tokenService;
+    @Autowired
+    ResourceService resourceService;
+
+    @Override
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+        //静态资源放行
+        if (!(handler instanceof HandlerMethod)) {
+            return true;
+        }
+        //读取Token
+        String string=request.getHeader("token");
+        //读取url
+        String url= String.valueOf(request.getRequestURI());
+        //为方便开发，暂保留拦截器输出内容
+        System.out.println("Request url:"+url);
+        //用户id，默认为-1，表示未登录
+        long userId=-1L;
+
+        //存在Token
+        if(string!=null&&!string.equals("")){
+            if(tokenService.findAndDelete(string)){
+                //解析Token，获取用户id
+                Claims claims= JwtUtils.checkToken(string);
+                //为什么是int，留个爪
+                userId= (int) claims.get("id");
+            }
+        }
+        //读取用户权限
+        List<String> resourceList=resourceService.list(userId);
+        System.out.println("Can be accessed:");
+        resourceList.forEach(System.out::println);
+        System.out.println("---------------------------");
+        if(resourceList.contains(url)){
+            return true;
+        }
+        //返回访问失败信息，后续替换成图片返回
+        System.out.println("error");
+        response.reset();
+        response.setCharacterEncoding("UTF-8");
+        response.setContentType("application/json;charset=utf-8");
+        PrintWriter printWriter=response.getWriter();
+        ObjectMapper objectMapper=new ObjectMapper();
+        printWriter.write(objectMapper.writeValueAsString(new Result(ResultCode.Forbidden)));
+        printWriter.flush();
+        printWriter.close();
+        return false;
+    }
+}
+```
 
 <br>
 
-## 6.项目截图
+## 6.运行结果截图
+>初始页面，拦截器不方便截图展示
+![image](https://user-images.githubusercontent.com/113271320/200343676-0cb87a51-77b4-4c7c-b990-5a2d6ffe1146.png)
+
