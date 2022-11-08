@@ -19,12 +19,12 @@
 <br>
 
 ## 3.燃尽图
-
+![image](https://user-images.githubusercontent.com/113271320/200607898-7c3fdedc-243d-4763-bec1-b628267e0cdf.png)
 
 <br>
 
 ## 4.代码签入记录
-
+![image](https://user-images.githubusercontent.com/113271320/200607425-dcffa421-26a6-42d0-907f-824d482ad84b.png)
 
 <br>
 
@@ -34,3 +34,4 @@
 <br>
 
 ## 6.运行结果截图
+![0bb1542164df6ada6f92225b3fdc2dd](https://user-images.githubusercontent.com/113271320/200607666-bad23cf2-3df6-43e5-b7b8-dd55d11c08ec.png)
