@@ -29,8 +29,71 @@
 <br>
 
 ## 5.最新模块代码
-```
+>主页帖子展示
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>学校</title>
+	<link rel="stylesheet" href="show.css">
+</head>
+<body>
+	<header class="header">
+		<img src="../img/logo_c.png" alt="">					<!-- 网站标志或者换成文字 -->
+		<a href="/" class="home" target="_self"><ion-icon name="home"></ion-icon>主页</a>
+		<a  href="http://localhost:8080/user/login/html" class="login" id="login" target="_self">登录</a>	
+		<div class="colors">风格
+			<select id="abc" onchange="changecolor(this.value)">
+				<option value="red">温暖色</option>
+				<option value="black">黑白配</option>
+				<option value="blue">清凉色</option>
+			</select>
+		</div>	
+	</header>
+
+	<div class="banner"></div>
+	<div class="body">
+		<div class="left">
+			<div class="dh">全部</div>
+			<center><hr></center>
+			<div class="dh">一饭</div>
+			<center><hr></center>
+			<div class="dh">二饭</div>
+			<center><hr></center>
+			<div class="dh">三饭</div>
+			<center><hr></center>
+			<div class="dh">四饭</div>
+		</div>
+		<div class="right" id="right">
+			<div id="" class="idi">
+				<div id="ptitle">标题</div>
+			</div>
+		</div>
+	</div>
+	<div class="footer"></div>
+</body>
+<script src="https://unpkg.com/ionicons@4.5.10-0/dist/ionicons.js"></script>
+<script type="text/javascript" src="../js/jquery-3.6.1.min.js"></script>
+<script>
+	// 接收菜品列表
+	var mealist=[{title:"鸭腿饭"},{title:"鸡腿饭"}];
+
+	// 展示菜品
+	var righ=document.getElementById("right");
+	var str=''
+	for (var i = 0; i < mealist; i++) {
+		str += "<div id='ppost' class='idi'>"+
+					"<div id=''>"+mealist[i].title+"</div>"+
+				"</div>"	
+	}
+	righ.innerHTML=str;
+</script>
+</html>
 ```
 <br>
 
 ## 6.运行结果截图
+>后台用户管理
+![f247dea8c0017fcdadf6564f666f13f](https://user-images.githubusercontent.com/113271320/201482527-31c8a5a0-b72a-4bc5-8106-5171570f9a71.jpg)
